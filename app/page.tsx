@@ -1,11 +1,18 @@
 import React from 'react'
 import Explorebtn from './components/Explorebtn'
 import EventCard from './components/EventCard'
-import events from "@/lib/constant"
+import { IEvent } from '@/database';
+import { cacheLife } from 'next/cache';
 
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
-const page = () => {
+const page = async () => {
+  'use cache';
+  cacheLife('hours');
+    const response = await fetch(`${BASE_URL}/api/event`);
+    const {event} = await response.json();
+
   return (
     <section>
       
@@ -19,7 +26,7 @@ const page = () => {
       <h3>Featured Events</h3>
 
       <ul className='events'>
-        {events.map((event) => (
+        {event && event.length>0&&event.map((event : IEvent) => (
          <li key={event.title} className='list-none'>
           <EventCard {...event}/>
          </li>
