@@ -12,6 +12,13 @@ const page = async () => {
   cacheLife('hours');
     const response = await fetch(`${BASE_URL}/api/event`);
     const {event} = await response.json();
+    console.log(response.status);
+console.log(response.headers.get("content-type"));
+
+
+
+
+
 
   return (
     <section>
