@@ -10,10 +10,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 const page = async () => {
   'use cache';
   cacheLife('hours');
-    const response = await fetch(`${BASE_URL}/api/event`);
-    const {event} = await response.json();
-    console.log(response.status);
-console.log(response.headers.get("content-type"));
+//     const response = await fetch(`${BASE_URL}/api/event`);
+//     const {event} = await response.json();
+//     console.log(response.status);
+// console.log(response.headers.get("content-type"));
+      const event : IEvent[] = [];
 
 
 
