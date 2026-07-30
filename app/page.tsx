@@ -17,9 +17,6 @@ console.log(response.headers.get("content-type"));
 
 
 
-
-
-
   return (
     <section>
       
