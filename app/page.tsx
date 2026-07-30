@@ -3,6 +3,8 @@ import Explorebtn from './components/Explorebtn'
 import EventCard from './components/EventCard'
 import { IEvent } from '@/database';
 import { cacheLife } from 'next/cache';
+import connectDB from "@/lib/mongodb";
+import Event from "@/database/event.model";
 
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
@@ -10,11 +12,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 const page = async () => {
   'use cache';
   cacheLife('hours');
-//     const response = await fetch(`${BASE_URL}/api/event`);
-//     const {event} = await response.json();
-//     console.log(response.status);
-// console.log(response.headers.get("content-type"));
-      const event : IEvent[] = [];
+   
+  await connectDB();
+
+  const event = await Event.find().sort({ createdAt: -1 }).lean();
+      
 
 
 
