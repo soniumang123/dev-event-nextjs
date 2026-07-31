@@ -2,7 +2,8 @@ import React from 'react'
 import Explorebtn from './components/Explorebtn'
 import EventCard from './components/EventCard'
 import { IEvent } from '@/database';
-import { cacheLife } from 'next/cache';
+import {cacheLife} from "next/cache";
+import { revalidatePath } from "next/cache";
 import connectDB from "@/lib/mongodb";
 import Event from "@/database/event.model";
 
@@ -10,13 +11,15 @@ import Event from "@/database/event.model";
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 const page = async () => {
-  'use cache';
-  cacheLife('hours');
-   
+  
+   'use cache';
+cacheLife('hours');
+
+
   await connectDB();
 
   const event = await Event.find().sort({ createdAt: -1 }).lean();
-      
+     
 
 
 
