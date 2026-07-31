@@ -1,18 +1,18 @@
-import { Suspense } from 'react'
-import EventDetails from '@/app/components/EventDetail'
+import { Suspense } from "react";
+import EventDetails from "@/app/components/EventDetail";
 
-const EventDetailsPage = async ({params} : {params : Promise<{slug:string}>})=>{
-  const slug = params.then((p) => p.slug);
-
-
+const EventDetailsPage = async ({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) => {
   return (
     <main>
-      <Suspense fallback ={<div>Loading ...</div>}>
-        <EventDetails params={slug}/>
+      <Suspense fallback={<div>Loading...</div>}>
+        <EventDetails params={params} />
       </Suspense>
     </main>
-  )
-}
-
+  );
+};
 
 export default EventDetailsPage;

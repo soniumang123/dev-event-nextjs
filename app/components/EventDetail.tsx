@@ -1,13 +1,13 @@
 import React from 'react'
 import {notFound} from "next/navigation";
 import {IEvent} from "@/database";
-import {getSimilarEventBySlug} from "@/lib/actions/event.action";
+import {getSimilarEventBySlug , getEventBySlug} from "@/lib/actions/event.action";
 import Image from "next/image";
 import BookEvent from "@/components/BookEvent";
 import EventCard from "@/app/components/EventCard";
 import {cacheLife} from "next/cache";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+// const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 const EventDetailItem = ({ icon, alt, label }: { icon: string; alt: string; label: string; }) => (
     <div className="flex-row-gap-2 items-center">
@@ -35,34 +35,50 @@ const EventTags = ({ tags }: { tags: string[] }) => (
     </div>
 )
 
-const EventDetails = async ({ params }: { params: Promise<string> }) => {
-    'use cache'
-    cacheLife('hours');
-    const slug = await params;
+// const EventDetails = async ({ params }: { params: Promise<string> }) => {
+//     'use cache'
+//     cacheLife('hours');
+//     const slug = await params;
 
-    let event;
-    try {
-        const request = await fetch(`${BASE_URL}/api/event/${slug}`, {
-            next: { revalidate: 60 }
-        });
+//     let event;
+//     try {
+//         const request = await fetch(`${BASE_URL}/api/event/${slug}`, {
+//             next: { revalidate: 60 }
+//         });
+        
+// console.log(BASE_URL);
+//         if (!request.ok) {
+//             if (request.status === 404) {
+//                 return notFound();
+//             }
+//             throw new Error(`Failed to fetch event: ${request.statusText}`);
+//         }
 
-        if (!request.ok) {
-            if (request.status === 404) {
-                return notFound();
-            }
-            throw new Error(`Failed to fetch event: ${request.statusText}`);
-        }
+//         const response = await request.json();
+//         event = response.event;
 
-        const response = await request.json();
-        event = response.event;
+//         if (!event) {
+//             return notFound();
+//         }
+//     } catch (error) {
+//         console.error('Error fetching event:', error);
+//         return notFound();
+//     }
+const EventDetails = async ({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) => {
+  "use cache";
+  cacheLife("hours");
 
-        if (!event) {
-            return notFound();
-        }
-    } catch (error) {
-        console.error('Error fetching event:', error);
-        return notFound();
-    }
+  const { slug } = await params;
+
+  const event = await getEventBySlug(slug);
+
+  if (!event) {
+    notFound();
+  }
 
     const { description, image, overview, date, time, location, mode, agenda, audience, tags, organizer } = event;
 
